@@ -6,6 +6,9 @@ monta o carrinho, finaliza o pedido e acompanha a entrega.
 **É uma simulação:** os restaurantes são fictícios, nenhum pagamento é cobrado e
 nenhum pedido é enviado. Não há backend.
 
+O código está aberto para visualização. Este é um projeto de estudo e não aceita
+contribuições.
+
 ## O que já funciona
 
 - **Restaurantes:** lista com nota, tempo e taxa de entrega, com os abertos
