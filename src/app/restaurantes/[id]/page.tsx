@@ -25,10 +25,10 @@ export async function generateMetadata({
   const { id } = await params;
   const restaurante = buscarRestaurante(id);
   if (!restaurante) {
-    return { title: "Restaurante não encontrado · Mandaí" };
+    return { title: "Restaurante não encontrado · ComidaAgora" };
   }
   return {
-    title: `${restaurante.nome} · Mandaí`,
+    title: `${restaurante.nome} · ComidaAgora`,
     description: `Cardápio do restaurante ${restaurante.nome}`,
   };
 }

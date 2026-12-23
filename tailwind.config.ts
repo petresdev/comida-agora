@@ -8,7 +8,7 @@ const config: Config = {
   ],
   theme: {
     extend: {
-      // Paleta da marca Mandaí
+      // Paleta da marca ComidaAgora
       colors: {
         primaria: "#FF6B35",
         secundaria: "#2EC4B6",

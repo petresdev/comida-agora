@@ -9,7 +9,7 @@ import {
   type FormaPagamento,
 } from "./checkout";
 
-const CHAVE_STORAGE = "mandai:pedidos";
+const CHAVE_STORAGE = "comida-agora:pedidos";
 const MAXIMO_PEDIDOS = 10;
 
 /**

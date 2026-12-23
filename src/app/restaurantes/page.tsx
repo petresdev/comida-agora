@@ -4,7 +4,7 @@ import { RestauranteCard } from "@/components/RestauranteCard";
 import { restaurantes } from "@/lib/data/restaurantes";
 
 export const metadata: Metadata = {
-  title: "Restaurantes · Mandaí",
+  title: "Restaurantes · ComidaAgora",
   description: "Escolha um restaurante para pedir",
 };
 

@@ -6,7 +6,7 @@ import {
   temTexto,
 } from "./navegador.mjs";
 
-const CHAVE = "mandai:carrinho";
+const CHAVE = "comida-agora:carrinho";
 const LINK_CARRINHO = 'a[href="/carrinho"]';
 const adicionar = (item) => `button[aria-label="Adicionar ${item}"]`;
 const mais = (item) => `button[aria-label="Aumentar quantidade de ${item}"]`;

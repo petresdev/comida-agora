@@ -3,7 +3,7 @@ import { AcompanhamentoPedido } from "@/components/AcompanhamentoPedido";
 import { Cabecalho } from "@/components/Cabecalho";
 
 export const metadata: Metadata = {
-  title: "Seu pedido · Mandaí",
+  title: "Seu pedido · ComidaAgora",
   description: "Acompanhe o andamento do seu pedido",
 };
 

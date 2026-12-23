@@ -8,7 +8,7 @@ import {
   type Carrinho,
 } from "@/lib/carrinho";
 
-const CHAVE_STORAGE = "mandai:carrinho";
+const CHAVE_STORAGE = "comida-agora:carrinho";
 
 type CarrinhoContexto = {
   carrinho: Carrinho | null;

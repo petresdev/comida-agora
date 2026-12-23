@@ -29,7 +29,7 @@ function localizarNavegador() {
 /** Abre um navegador invisível com perfil temporário, apagado ao fechar. */
 export async function abrirNavegador() {
   const executavel = localizarNavegador();
-  const perfil = mkdtempSync(join(tmpdir(), "mandai-testes-"));
+  const perfil = mkdtempSync(join(tmpdir(), "comida-agora-testes-"));
   const processo = spawn(
     executavel,
     [

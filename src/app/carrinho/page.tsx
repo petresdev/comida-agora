@@ -3,7 +3,7 @@ import { Cabecalho } from "@/components/Cabecalho";
 import { ConteudoCarrinho } from "@/components/ConteudoCarrinho";
 
 export const metadata: Metadata = {
-  title: "Carrinho · Mandaí",
+  title: "Carrinho · ComidaAgora",
   description: "Confira os itens do seu pedido",
 };
 

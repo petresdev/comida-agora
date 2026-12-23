@@ -15,7 +15,7 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Mandaí",
+  title: "ComidaAgora",
   description: "Seu delivery, do pedido à entrega",
 };
 

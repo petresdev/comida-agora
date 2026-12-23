@@ -7,8 +7,8 @@ import {
   temTitulo,
 } from "./navegador.mjs";
 
-const CHAVE_CARRINHO = "mandai:carrinho";
-const CHAVE_PEDIDOS = "mandai:pedidos";
+const CHAVE_CARRINHO = "comida-agora:carrinho";
+const CHAVE_PEDIDOS = "comida-agora:pedidos";
 const LINK_CARRINHO = 'a[href="/carrinho"]';
 const CONFIRMAR = 'button[type="submit"]';
 const PEDIDOS = `JSON.parse(localStorage.getItem("${CHAVE_PEDIDOS}") ?? "[]")`;

@@ -3,7 +3,7 @@ import { Cabecalho } from "@/components/Cabecalho";
 import { FormularioCheckout } from "@/components/FormularioCheckout";
 
 export const metadata: Metadata = {
-  title: "Finalizar pedido · Mandaí",
+  title: "Finalizar pedido · ComidaAgora",
   description: "Informe a entrega e o pagamento",
 };
 

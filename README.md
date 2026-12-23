@@ -1,4 +1,4 @@
-# Mandaí
+# ComidaAgora
 
 App de delivery de comida, feito para estudo. O cliente escolhe um restaurante,
 monta o carrinho, finaliza o pedido e acompanha a entrega.
