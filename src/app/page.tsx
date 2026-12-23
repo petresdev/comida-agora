@@ -1,11 +1,5 @@
 import Link from "next/link";
 
-const proximasParadas = [
-  "Listagem de restaurantes",
-  "Carrinho de compras",
-  "Checkout e acompanhamento",
-];
-
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-fundo px-6 py-12 font-[family-name:var(--font-geist-sans)] text-texto">
@@ -14,17 +8,8 @@ export default function Home() {
           Mandaí
         </h1>
         <p className="mt-4 text-lg text-gray-500">
-          O delivery em construção 🚧
+          Seu delivery, do pedido à entrega
         </p>
-
-        <section className="mt-10 w-full max-w-sm rounded-2xl bg-white p-6 text-left shadow-md">
-          <h2 className="font-semibold">Próximas paradas:</h2>
-          <ul className="mt-3 list-disc space-y-2 pl-5 marker:text-secundaria">
-            {proximasParadas.map((parada) => (
-              <li key={parada}>{parada}</li>
-            ))}
-          </ul>
-        </section>
 
         <Link
           href="/restaurantes"

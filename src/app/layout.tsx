@@ -16,7 +16,7 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   title: "Mandaí",
-  description: "O delivery em construção",
+  description: "Seu delivery, do pedido à entrega",
 };
 
 export default function RootLayout({
