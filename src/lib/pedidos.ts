@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+import { lerTexto, salvarTexto, useTextoSalvo } from "./armazenamento";
 import type { ResumoCarrinho } from "./carrinho";
 import {
   formasPagamento,
@@ -148,25 +150,30 @@ function ehPedido(valor: unknown): valor is Pedido {
   );
 }
 
-/** Pedidos salvos neste navegador, do mais recente para o mais antigo. */
-export function lerPedidos(): Pedido[] {
+function interpretarPedidos(json: string | null): Pedido[] {
   try {
-    const dados: unknown = JSON.parse(
-      localStorage.getItem(CHAVE_STORAGE) ?? "[]",
-    );
+    const dados: unknown = JSON.parse(json ?? "[]");
     return Array.isArray(dados) ? dados.filter(ehPedido) : [];
   } catch {
     return [];
   }
 }
 
+/**
+ * Pedidos salvos neste navegador, do mais recente para o mais antigo.
+ * Retorna undefined enquanto não foram lidos.
+ */
+export function usePedidos(): Pedido[] | undefined {
+  const texto = useTextoSalvo(CHAVE_STORAGE);
+  return useMemo(
+    () => (texto === undefined ? undefined : interpretarPedidos(texto)),
+    [texto],
+  );
+}
+
 /** Retorna falso se o navegador não permitir salvar. */
 export function salvarPedido(pedido: Pedido): boolean {
-  try {
-    const pedidos = [pedido, ...lerPedidos()].slice(0, MAXIMO_PEDIDOS);
-    localStorage.setItem(CHAVE_STORAGE, JSON.stringify(pedidos));
-    return true;
-  } catch {
-    return false;
-  }
+  const anteriores = interpretarPedidos(lerTexto(CHAVE_STORAGE));
+  const pedidos = [pedido, ...anteriores].slice(0, MAXIMO_PEDIDOS);
+  return salvarTexto(CHAVE_STORAGE, JSON.stringify(pedidos));
 }

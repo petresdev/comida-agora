@@ -1,21 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { resumirCarrinho } from "@/lib/carrinho";
 import { formatarPreco } from "@/lib/formatadores";
-import { lerPedidos } from "@/lib/pedidos";
+import { usePedidos } from "@/lib/pedidos";
 import { useCarrinho } from "./CarrinhoProvider";
 import { ControleQuantidade } from "./ControleQuantidade";
 import { ResumoValores } from "./ResumoValores";
 
 export function ConteudoCarrinho() {
   const { carrinho, carregado, mudarQuantidade, esvaziar } = useCarrinho();
-  const [ultimoPedidoId, setUltimoPedidoId] = useState<string>();
-
-  useEffect(() => {
-    setUltimoPedidoId(lerPedidos()[0]?.id);
-  }, []);
+  const ultimoPedidoId = usePedidos()?.[0]?.id;
 
   if (!carregado) {
     return <p className="mt-6 text-gray-500">Carregando…</p>;

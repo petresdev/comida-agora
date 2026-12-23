@@ -12,15 +12,18 @@ import {
 import { buscarCardapio, buscarRestaurante } from "@/lib/restaurantes";
 
 type CardapioPageProps = {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 };
 
 export function generateStaticParams() {
   return restaurantes.map(({ id }) => ({ id }));
 }
 
-export function generateMetadata({ params }: CardapioPageProps): Metadata {
-  const restaurante = buscarRestaurante(params.id);
+export async function generateMetadata({
+  params,
+}: CardapioPageProps): Promise<Metadata> {
+  const { id } = await params;
+  const restaurante = buscarRestaurante(id);
   if (!restaurante) {
     return { title: "Restaurante não encontrado · Mandaí" };
   }
@@ -30,8 +33,9 @@ export function generateMetadata({ params }: CardapioPageProps): Metadata {
   };
 }
 
-export default function CardapioPage({ params }: CardapioPageProps) {
-  const restaurante = buscarRestaurante(params.id);
+export default async function CardapioPage({ params }: CardapioPageProps) {
+  const { id } = await params;
+  const restaurante = buscarRestaurante(id);
   if (!restaurante) {
     notFound();
   }

@@ -1,12 +1,7 @@
 "use client";
 
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, useMemo, type ReactNode } from "react";
+import { salvarTexto, useTextoSalvo } from "@/lib/armazenamento";
 import {
   definirQuantidade,
   lerCarrinhoSalvo,
@@ -29,59 +24,26 @@ type CarrinhoContexto = {
 
 const Contexto = createContext<CarrinhoContexto | null>(null);
 
-function lerDoNavegador(): Carrinho | null {
-  try {
-    return lerCarrinhoSalvo(localStorage.getItem(CHAVE_STORAGE));
-  } catch {
-    return null; // Armazenamento bloqueado pelo navegador.
-  }
-}
-
-function salvarNoNavegador(carrinho: Carrinho | null) {
-  try {
-    if (carrinho) {
-      localStorage.setItem(CHAVE_STORAGE, JSON.stringify(carrinho));
-    } else {
-      localStorage.removeItem(CHAVE_STORAGE);
-    }
-  } catch {
-    // Sem armazenamento, o carrinho vale só até a página ser recarregada.
-  }
+function salvarCarrinho(carrinho: Carrinho | null) {
+  salvarTexto(CHAVE_STORAGE, carrinho && JSON.stringify(carrinho), {
+    memoriaSeFalhar: true,
+  });
 }
 
 export function CarrinhoProvider({ children }: { children: ReactNode }) {
-  const [carrinho, setCarrinho] = useState<Carrinho | null>(null);
-  const [carregado, setCarregado] = useState(false);
-
-  useEffect(() => {
-    setCarrinho(lerDoNavegador());
-    setCarregado(true);
-
-    // Mantém o carrinho igual em todas as abas abertas.
-    function aoMudarEmOutraAba(evento: StorageEvent) {
-      if (evento.key === CHAVE_STORAGE || evento.key === null) {
-        setCarrinho(lerDoNavegador());
-      }
-    }
-    window.addEventListener("storage", aoMudarEmOutraAba);
-    return () => window.removeEventListener("storage", aoMudarEmOutraAba);
-  }, []);
-
-  function atualizar(novo: Carrinho | null) {
-    setCarrinho(novo);
-    salvarNoNavegador(novo);
-  }
+  const texto = useTextoSalvo(CHAVE_STORAGE);
+  const carrinho = useMemo(() => lerCarrinhoSalvo(texto ?? null), [texto]);
 
   return (
     <Contexto.Provider
       value={{
         carrinho,
-        carregado,
+        carregado: texto !== undefined,
         mudarQuantidade: (restauranteId, itemId, quantidade) =>
-          atualizar(
+          salvarCarrinho(
             definirQuantidade(carrinho, restauranteId, itemId, quantidade),
           ),
-        esvaziar: () => atualizar(null),
+        esvaziar: () => salvarCarrinho(null),
       }}
     >
       {children}

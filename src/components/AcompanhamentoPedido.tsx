@@ -4,42 +4,30 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { formasPagamento } from "@/lib/checkout";
 import { formatarPreco } from "@/lib/formatadores";
-import {
-  calcularEtapa,
-  etapasPedido,
-  lerPedidos,
-  type Pedido,
-} from "@/lib/pedidos";
+import { calcularEtapa, etapasPedido, usePedidos } from "@/lib/pedidos";
 import { ResumoValores } from "./ResumoValores";
 
 const ULTIMA_ETAPA = etapasPedido.length - 1;
 
 export function AcompanhamentoPedido({ id }: { id: string }) {
-  // undefined = ainda não lido do navegador; null = não existe.
-  const [pedido, setPedido] = useState<Pedido | null | undefined>();
-  const [etapaAtual, setEtapaAtual] = useState(0);
+  const pedidos = usePedidos();
+  const [agora, setAgora] = useState(() => Date.now());
+
+  const pedido = pedidos?.find((p) => p.id === id);
+  const etapaAtual = pedido ? calcularEtapa(pedido.criadoEm, agora) : 0;
+  const emAndamento = pedido !== undefined && etapaAtual < ULTIMA_ETAPA;
 
   useEffect(() => {
-    const encontrado = lerPedidos().find((p) => p.id === id) ?? null;
-    setPedido(encontrado);
-    if (!encontrado) return;
-
-    const { criadoEm } = encontrado;
-    const atualizar = () => {
-      const etapa = calcularEtapa(criadoEm, Date.now());
-      setEtapaAtual(etapa);
-      if (etapa === ULTIMA_ETAPA) clearInterval(intervalo);
-    };
-    const intervalo = setInterval(atualizar, 1000);
-    atualizar();
+    if (!emAndamento) return;
+    const intervalo = setInterval(() => setAgora(Date.now()), 1000);
     return () => clearInterval(intervalo);
-  }, [id]);
+  }, [emAndamento]);
 
-  if (pedido === undefined) {
+  if (pedidos === undefined) {
     return <p className="text-gray-500">Carregando…</p>;
   }
 
-  if (pedido === null) {
+  if (pedido === undefined) {
     return (
       <div className="py-8 text-center">
         <h1 className="text-3xl font-bold">Pedido não encontrado</h1>
