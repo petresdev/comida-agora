@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mandaí
 
-## Getting Started
+App de delivery de comida, feito para estudo. O cliente escolhe um restaurante,
+monta o carrinho, finaliza o pedido e acompanha a entrega.
 
-First, run the development server:
+**É uma simulação:** os restaurantes são fictícios, nenhum pagamento é cobrado e
+nenhum pedido é enviado. Não há backend.
+
+## O que já funciona
+
+- **Restaurantes:** lista com nota, tempo e taxa de entrega, com os abertos
+  primeiro.
+- **Cardápio:** itens por seção, com preço e controle de quantidade.
+- **Carrinho:** um restaurante por pedido. Ao trocar de restaurante, o app
+  pergunta antes de esvaziar o carrinho.
+- **Checkout:** dados de entrega e pagamento simulado com Pix, cartão na entrega
+  ou dinheiro, com cálculo de troco.
+- **Acompanhamento:** o pedido avança sozinho de "recebido" a "entregue" em cerca
+  de 1 minuto.
+
+## Como rodar
+
+Você precisa do [Node.js](https://nodejs.org) 22 ou mais recente.
 
 ```bash
+git clone https://github.com/petresdev/comida-agora.git
+cd comida-agora
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra <http://localhost:3000>.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+No Windows, se o PowerShell bloquear o `npm`, use `npm.cmd` no lugar.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+O servidor de desenvolvimento aceita conexões de outros aparelhos da rede. Para
+restringi-lo ao seu computador, use `npm run dev -- -H 127.0.0.1` e abra
+<http://127.0.0.1:3000>.
 
-## Learn More
+## Comandos
 
-To learn more about Next.js, take a look at the following resources:
+| Comando                | O que faz                                            |
+| ---------------------- | ---------------------------------------------------- |
+| `npm run dev`          | Sobe o app para desenvolvimento                      |
+| `npm test`             | Gera o build e roda os testes no navegador           |
+| `npm run lint`         | Procura problemas no código                          |
+| `npm run typecheck`    | Confere os tipos do TypeScript                       |
+| `npm run format`       | Formata os arquivos com o Prettier                   |
+| `npm run format:check` | Confere a formatação sem alterar nada                |
+| `npm run build`        | Gera a versão de produção                            |
+| `npm start`            | Sobe a versão de produção, depois do `npm run build` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Testes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`npm test` abre o Edge ou o Chrome sem janela, com um perfil temporário, e usa a
+porta 3100. O `npm run dev` pode continuar aberto.
 
-## Deploy on Vercel
+- **Navegador:** é localizado automaticamente no Windows. Em outro sistema,
+  informe o caminho do executável na variável de ambiente `NAVEGADOR`.
+- **Falhas:** a tela do momento de cada falha é salva em `testes/capturas`.
+- **Dados:** os testes usam nomes e preços de `src/lib/data`. Se você mudar
+  algum deles, talvez precise atualizar os testes.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Estrutura
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+src/
+  app/          Páginas: início, restaurantes, cardápio, carrinho, checkout e pedido
+  components/   Componentes reutilizáveis
+  lib/          Regras do carrinho, do checkout e dos pedidos
+  lib/data/     Restaurantes e cardápios fictícios
+testes/         Testes no navegador
+```
+
+Para adicionar um restaurante, crie-o em `src/lib/data/restaurantes.ts` e use o
+mesmo `id` como chave do cardápio em `src/lib/data/cardapios.ts`. Os valores são
+em centavos: `4990` equivale a R$ 49,90.
+
+As cores da marca ficam em `tailwind.config.ts`.
+
+## Dados salvos no navegador
+
+O carrinho e os 10 pedidos mais recentes ficam no `localStorage`, sem
+criptografia. Os pedidos incluem nome, telefone e endereço, então **use dados
+fictícios**. Para apagar tudo, limpe os dados do site no navegador.
+
+Por isso, um pedido só pode ser aberto no navegador em que foi feito.
+
+## Tecnologias
+
+Next.js 16, React 19, TypeScript e Tailwind CSS 3.
